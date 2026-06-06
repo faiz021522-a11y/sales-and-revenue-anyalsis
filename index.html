@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acuity BI - Sales & Revenue Analytics Dashboard</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Sidebar Left -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <i data-lucide="bar-chart-3"></i>
+        </div>
+        <span class="sidebar-brand-name">Acuity BI</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li>
+          <a class="menu-item active" id="nav-welcome" data-target="welcome-view">
+            <i data-lucide="home"></i>
+            <span>Getting Started</span>
+          </a>
+        </li>
+        <li class="sidebar-sub-item" style="display: none;" id="nav-dashboard-group">
+          <a class="menu-item" id="nav-overview" data-target="overview-tab">
+            <i data-lucide="pie-chart"></i>
+            <span>Dashboard Overview</span>
+          </a>
+          <a class="menu-item" id="nav-explorer" data-target="explorer-tab">
+            <i data-lucide="database"></i>
+            <span>Data Explorer</span>
+          </a>
+          <a class="menu-item" id="nav-sql" data-target="sql-tab">
+            <i data-lucide="terminal"></i>
+            <span>SQL Playground</span>
+          </a>
+          <a class="menu-item" id="nav-insights" data-target="insights-tab">
+            <i data-lucide="lightbulb"></i>
+            <span>Business Insights</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p>Acuity Business Intelligence v1.0.0</p>
+        <p style="margin-top: 4px; color: var(--color-primary);">Client-Side Processing Mode</p>
+      </div>
+    </aside>
+
+    <!-- Main Right Content -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-area">
+          <h2 id="header-page-title">Getting Started</h2>
+        </div>
+        
+        <div class="dataset-indicator">
+          <div class="indicator-dot" id="dataset-status-dot"></div>
+          <span class="indicator-name" id="dataset-status-name">No Active Dataset</span>
+        </div>
+      </header>
+
+      <main class="content-body">
+        
+        <!-- ================= GETTING STARTED VIEW ================= -->
+        <section id="welcome-view" class="view-section active">
+          <div class="welcome-container">
+            <h1 class="welcome-title">Analyze Your Business Data</h1>
+            <p class="welcome-subtitle">Load a preloaded sample, query an in-memory SQL database, or upload your own CSV/Excel sheets for instant visual analytics.</p>
+            
+            <div class="onboarding-grid">
+              
+              <!-- Option 1: Sample Datasets -->
+              <div class="onboarding-card glass-panel" id="card-samples">
+                <div class="onboarding-icon">
+                  <i data-lucide="package-open"></i>
+                </div>
+                <h3>Sample Datasets</h3>
+                <p>Explore pre-loaded business logs containing product categories, orders, and sales targets.</p>
+                <div class="sample-list">
+                  <button class="sample-btn" data-sample="tech">
+                    <span>Global Tech Store</span>
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                  <button class="sample-btn" data-sample="fashion">
+                    <span>EcoFashion Clothing</span>
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                  <button class="sample-btn" data-sample="saas">
+                    <span>SaaS Subscriptions</span>
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Option 2: Upload Files -->
+              <div class="onboarding-card glass-panel" id="card-upload">
+                <div class="onboarding-icon">
+                  <i data-lucide="upload-cloud"></i>
+                </div>
+                <h3>Import File</h3>
+                <p>Upload your own spreadsheets. Supports CSV and Excel (.xlsx, .xls) data structures.</p>
+                <div class="upload-zone" id="drop-zone">
+                  <i data-lucide="file-spreadsheet" style="width: 32px; height: 32px; color: var(--text-muted);"></i>
+                  <p class="upload-zone-text">Drag file here or <span>browse</span></p>
+                  <input type="file" id="file-uploader" accept=".csv, .xlsx, .xls" style="display: none;">
+                </div>
+              </div>
+
+              <!-- Option 3: SQL Database Connect -->
+              <div class="onboarding-card glass-panel" id="card-database">
+                <div class="onboarding-icon">
+                  <i data-lucide="server"></i>
+                </div>
+                <h3>Connect Database</h3>
+                <p>Simulate connecting to a corporate warehouse. Seed and query normalized SQLite-like schemas.</p>
+                <button class="btn btn-accent" id="btn-db-connect" style="margin-top: 15px; width: 100%;">
+                  <i data-lucide="terminal"></i> Connect & Query
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= DASHBOARD OVERVIEW TAB ================= -->
+        <section id="overview-tab" class="view-section">
+          
+          <!-- Filters & Control Bar -->
+          <div class="filter-bar glass-panel glowing-border">
+            <div class="filters-group">
+              <div class="filter-item">
+                <label for="filter-date-start">Start Date</label>
+                <input type="date" id="filter-date-start" class="filter-input">
+              </div>
+              <div class="filter-item">
+                <label for="filter-date-end">End Date</label>
+                <input type="date" id="filter-date-end" class="filter-input">
+              </div>
+              <div class="filter-item">
+                <label for="filter-region">Region</label>
+                <select id="filter-region" class="filter-input">
+                  <option value="ALL">All Regions</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="filter-category">Category</label>
+                <select id="filter-category" class="filter-input">
+                  <option value="ALL">All Categories</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="filter-actions">
+              <button class="btn btn-secondary" id="btn-reset-filters">
+                <i data-lucide="rotate-ccw"></i> Reset
+              </button>
+              <button class="btn btn-primary" id="btn-export-csv">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            
+            <div class="kpi-card glass-panel kpi-revenue">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Revenue</span>
+                <i data-lucide="dollar-sign" class="kpi-icon"></i>
+              </div>
+              <div class="kpi-value" id="kpi-rev-value">$0.00</div>
+              <div class="kpi-trend positive" id="kpi-rev-trend">
+                <i data-lucide="trending-up"></i>
+                <span>-</span>
+              </div>
+            </div>
+
+            <div class="kpi-card glass-panel kpi-orders">
+              <div class="kpi-header">
+                <span class="kpi-title">Orders Processed</span>
+                <i data-lucide="shopping-bag" class="kpi-icon"></i>
+              </div>
+              <div class="kpi-value" id="kpi-orders-value">0</div>
+              <div class="kpi-trend positive" id="kpi-orders-trend">
+                <i data-lucide="trending-up"></i>
+                <span>-</span>
+              </div>
+            </div>
+
+            <div class="kpi-card glass-panel kpi-aov">
+              <div class="kpi-header">
+                <span class="kpi-title">Average Order Value</span>
+                <i data-lucide="shopping-cart" class="kpi-icon"></i>
+              </div>
+              <div class="kpi-value" id="kpi-aov-value">$0.00</div>
+              <div class="kpi-trend positive" id="kpi-aov-trend">
+                <i data-lucide="trending-up"></i>
+                <span>-</span>
+              </div>
+            </div>
+
+            <div class="kpi-card glass-panel kpi-discount">
+              <div class="kpi-header">
+                <span class="kpi-title">Average Discount</span>
+                <i data-lucide="percent" class="kpi-icon"></i>
+              </div>
+              <div class="kpi-value" id="kpi-disc-value">0.0%</div>
+              <div class="kpi-trend neutral" id="kpi-disc-trend">
+                <span>Flat Rate</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Chart Board Grid -->
+          <div class="chart-grid-2">
+            
+            <!-- Revenue & Orders Trend Line -->
+            <div class="chart-card glass-panel chart-card-large">
+              <h3><i data-lucide="activity"></i> Sales and Volume Trends</h3>
+              <div class="chart-container">
+                <canvas id="canvas-trend"></canvas>
+              </div>
+            </div>
+
+            <!-- Top Products Bar Chart -->
+            <div class="chart-card glass-panel">
+              <h3><i data-lucide="package"></i> Top-Performing Products</h3>
+              <div class="chart-container">
+                <canvas id="canvas-products"></canvas>
+              </div>
+            </div>
+
+            <!-- Category Share Doughnut -->
+            <div class="chart-card glass-panel">
+              <h3><i data-lucide="pie-chart"></i> Revenue Share by Category</h3>
+              <div class="chart-container">
+                <canvas id="canvas-category"></canvas>
+              </div>
+            </div>
+
+            <!-- Regional breakdown -->
+            <div class="chart-card glass-panel">
+              <h3><i data-lucide="map-pin"></i> Revenue Performance by Region</h3>
+              <div class="chart-container">
+                <canvas id="canvas-regions"></canvas>
+              </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="chart-card glass-panel">
+              <h3><i data-lucide="credit-card"></i> Order Volume by Payment Method</h3>
+              <div class="chart-container">
+                <canvas id="canvas-payments"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= DATA EXPLORER TAB ================= -->
+        <section id="explorer-tab" class="view-section">
+          <div class="glass-panel" style="padding: 24px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <h3 style="font-size: 16px;"><i data-lucide="search" style="vertical-align: middle; margin-right: 6px;"></i> Raw Orders Database</h3>
+              
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <input type="text" id="explorer-search" placeholder="Search product or region..." class="filter-input" style="min-width: 250px;">
+                <button class="btn btn-primary" id="btn-explorer-export"><i data-lucide="download"></i> Export</button>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="explorer-table" id="table-explorer">
+                <thead>
+                  <tr id="explorer-table-header">
+                    <!-- Dynamic Headers -->
+                  </tr>
+                </thead>
+                <tbody id="explorer-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <span id="explorer-page-info">Showing 1 to 15 of 200 items</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn" id="btn-explorer-prev" style="padding: 6px 12px;"><i data-lucide="chevron-left"></i> Previous</button>
+                <button class="btn" id="btn-explorer-next" style="padding: 6px 12px;">Next <i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SQL PLAYGROUND TAB ================= -->
+        <section id="sql-tab" class="view-section">
+          <div class="sql-layout">
+            
+            <!-- Left Schema Browser -->
+            <div class="glass-panel schema-browser">
+              <h3 class="schema-title"><i data-lucide="database" style="vertical-align: middle; margin-right: 6px; width: 16px; height: 16px;"></i> Database Tables</h3>
+              
+              <div class="schema-table">
+                <div class="schema-table-header">
+                  <i data-lucide="table" style="width: 14px; height: 14px;"></i>
+                  <span>orders</span>
+                </div>
+                <ul class="schema-columns">
+                  <li class="schema-column"><span>id</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>customer_id</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>product_id</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>quantity</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>discount</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>order_date</span> <span class="type">DATE</span></li>
+                  <li class="schema-column"><span>payment_method</span> <span class="type">STRING</span></li>
+                </ul>
+              </div>
+
+              <div class="schema-table">
+                <div class="schema-table-header">
+                  <i data-lucide="table" style="width: 14px; height: 14px;"></i>
+                  <span>products</span>
+                </div>
+                <ul class="schema-columns">
+                  <li class="schema-column"><span>id</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>name</span> <span class="type">STRING</span></li>
+                  <li class="schema-column"><span>category</span> <span class="type">STRING</span></li>
+                  <li class="schema-column"><span>price</span> <span class="type">NUMERIC</span></li>
+                  <li class="schema-column"><span>cost</span> <span class="type">NUMERIC</span></li>
+                </ul>
+              </div>
+
+              <div class="schema-table">
+                <div class="schema-table-header">
+                  <i data-lucide="table" style="width: 14px; height: 14px;"></i>
+                  <span>customers</span>
+                </div>
+                <ul class="schema-columns">
+                  <li class="schema-column"><span>id</span> <span class="type">INT</span></li>
+                  <li class="schema-column"><span>name</span> <span class="type">STRING</span></li>
+                  <li class="schema-column"><span>email</span> <span class="type">STRING</span></li>
+                  <li class="schema-column"><span>region</span> <span class="type">STRING</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Console & Output -->
+            <div class="sql-editor-panel">
+              <div class="sql-editor-container">
+                <div class="sql-editor-header">
+                  <span>SQL QUERY CONSOLE</span>
+                  <span>Dialect: SQLite / AlaSQL</span>
+                </div>
+                <textarea class="sql-editor" id="sql-editor-input" spellcheck="false"></textarea>
+              </div>
+
+              <div class="sql-actions">
+                <button class="btn btn-secondary" id="btn-sql-reset"><i data-lucide="rotate-ccw"></i> Reset Query</button>
+                <div style="display: flex; gap: 12px;">
+                  <button class="btn btn-accent" id="btn-sql-run"><i data-lucide="play"></i> Execute Query</button>
+                  <button class="btn btn-primary" id="btn-sql-load" style="display: none;"><i data-lucide="bar-chart"></i> Load to Dashboard</button>
+                </div>
+              </div>
+
+              <div class="sql-error-alert" id="sql-error-box">
+                <!-- Errors go here -->
+              </div>
+
+              <!-- Query Results Table -->
+              <div class="glass-panel sql-results-card">
+                <h3 style="font-size: 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                  <span><i data-lucide="table-properties" style="vertical-align: middle; margin-right: 6px; width: 16px; height: 16px;"></i> Query Output</span>
+                  <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);" id="sql-rows-count">0 rows returned</span>
+                </h3>
+                
+                <div class="data-table-container" style="max-height: 250px;">
+                  <table class="explorer-table">
+                    <thead>
+                      <tr id="sql-table-header">
+                        <!-- Dynamic Columns -->
+                      </tr>
+                    </thead>
+                    <tbody id="sql-table-body">
+                      <tr>
+                        <td style="text-align: center; padding: 40px; color: var(--text-muted);" colspan="100%">Write a query and click "Execute" to inspect data rows.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= BUSINESS INSIGHTS TAB ================= -->
+        <section id="insights-tab" class="view-section">
+          <div class="insights-grid" id="insights-container">
+            <!-- Dynamic Insights Cards -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Third-Party Libraries via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alasql@4.4.0/dist/alasql.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core App Logic modules -->
+  <script type="module" src="./src/main.js"></script>
+
+</body>
+</html>
